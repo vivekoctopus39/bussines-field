@@ -1,0 +1,198 @@
+.kitchen-feature {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.kitchen-feature__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(184, 146, 90, 0.16), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(42, 99, 75, 0.5), transparent 50%);
+}
+
+.kitchen-feature__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: center;
+}
+
+.kitchen-feature__media {
+  position: relative;
+  padding: 0 0 12% 0;
+}
+
+.kitchen-feature__frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  box-shadow: var(--shadow-lg);
+}
+
+.kitchen-feature__frame::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(217, 191, 143, 0.5);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+.kitchen-feature__frame img,
+.kitchen-feature__detail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.kitchen-feature__frame:hover img {
+  transform: scale(1.04);
+}
+
+.kitchen-feature__detail {
+  position: absolute;
+  right: -1.5rem;
+  bottom: 0;
+  width: 38%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 6px solid var(--green-900);
+  box-shadow: var(--shadow);
+}
+
+.kitchen-feature__tag {
+  position: absolute;
+  top: 1.75rem;
+  left: 1.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-light);
+  color: var(--gold-light);
+  background: rgba(11, 31, 23, 0.6);
+  backdrop-filter: blur(6px);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.kitchen-feature .eyebrow {
+  color: var(--gold-light);
+}
+
+.kitchen-feature__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.02;
+}
+
+.kitchen-feature__title em {
+  color: var(--gold-light);
+}
+
+.kitchen-feature__text {
+  margin-top: 1.4rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.kitchen-feature__sub {
+  margin-top: 0.9rem;
+  color: rgba(247, 243, 236, 0.72);
+  max-width: 48ch;
+}
+
+.kitchen-feature__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid rgba(217, 191, 143, 0.25);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.kitchen-feature__steps li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.25rem 1.1rem;
+  background: rgba(247, 243, 236, 0.03);
+  transition: background-color 0.4s var(--ease);
+}
+
+.kitchen-feature__steps li + li {
+  border-left: 1px solid rgba(217, 191, 143, 0.25);
+}
+
+.kitchen-feature__steps li:hover {
+  background: rgba(247, 243, 236, 0.07);
+}
+
+.kitchen-feature__step-icon {
+  color: var(--orange);
+  margin-bottom: 0.5rem;
+}
+
+.kitchen-feature__step-num {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 236, 0.5);
+}
+
+.kitchen-feature__step-label {
+  font-weight: 700;
+  color: var(--ivory);
+  font-size: 0.95rem;
+}
+
+.kitchen-feature__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 960px) {
+  .kitchen-feature__grid {
+    grid-template-columns: 1fr;
+  }
+  .kitchen-feature__detail {
+    right: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .kitchen-feature__steps {
+    grid-template-columns: 1fr;
+  }
+  .kitchen-feature__steps li {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .kitchen-feature__steps li + li {
+    border-left: 0;
+    border-top: 1px solid rgba(217, 191, 143, 0.25);
+  }
+  .kitchen-feature__step-icon {
+    margin: 0;
+  }
+  .kitchen-feature__actions .btn {
+    width: 100%;
+    white-space: normal;
+  }
+  .kitchen-feature__tag {
+    top: 1rem;
+    left: 1rem;
+  }
+}

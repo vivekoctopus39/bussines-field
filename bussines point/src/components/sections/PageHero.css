@@ -1,0 +1,106 @@
+.page-hero {
+  position: relative;
+  min-height: clamp(440px, 62vh, 600px);
+  display: flex;
+  align-items: flex-end;
+  color: var(--ivory);
+  background: var(--black);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.page-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hero-zoom 14s var(--ease) both;
+}
+
+.page-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 12, 11, 0.88) 0%, rgba(10, 12, 11, 0.55) 55%, rgba(10, 12, 11, 0.3) 100%),
+    linear-gradient(0deg, rgba(10, 12, 11, 0.7) 0%, rgba(10, 12, 11, 0) 50%),
+    linear-gradient(180deg, rgba(10, 12, 11, 0.55) 0%, rgba(10, 12, 11, 0) 30%);
+}
+
+.page-hero__inner {
+  padding-top: calc(var(--header-h) + 3.5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.page-hero__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  list-style: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  animation: hero-in 0.9s var(--ease-out) both;
+}
+
+.page-hero__crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page-hero__crumbs a {
+  color: rgba(247, 243, 236, 0.7);
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+.page-hero__crumbs a:hover {
+  color: var(--ivory);
+}
+
+.page-hero__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.7rem, 6.5vw, 5.2rem);
+  line-height: 1;
+  color: var(--ivory);
+  max-width: 16ch;
+  animation: hero-in 1s var(--ease-out) 0.1s both;
+}
+
+.page-hero__title em {
+  color: var(--gold-light);
+}
+
+.page-hero__text {
+  margin-top: 1.4rem;
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: rgba(247, 243, 236, 0.78);
+  animation: hero-in 1s var(--ease-out) 0.2s both;
+}
+
+.page-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+  animation: hero-in 1s var(--ease-out) 0.3s both;
+}
+
+@media (max-width: 560px) {
+  .page-hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
