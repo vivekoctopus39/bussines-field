@@ -66,12 +66,19 @@ export default function Products() {
                   <p className="eyebrow">Category {String(i + 1).padStart(2, '0')}</p>
                   <h2 className="product-row__title">{cat.name}</h2>
                   <p className="product-row__text">{cat.description}</p>
-                  <p className="product-row__note">
-                    <Icon name="sparkle" size={16} />
-                    Detailed product listings for this category are coming soon. Contact us for the current range and
-                    availability.
-                  </p>
+                  {!cat.page && (
+                    <p className="product-row__note">
+                      <Icon name="sparkle" size={16} />
+                      Detailed product listings for this category are coming soon. Contact us for the current range and
+                      availability.
+                    </p>
+                  )}
                   <div className="product-row__actions">
+                    {cat.page && (
+                      <Button to={cat.page} variant="primary" icon="arrowRight">
+                        View Products
+                      </Button>
+                    )}
                     <Button
                       href={whatsappLink(`Hello Business Point, I would like to know about your ${cat.name} range.`)}
                       external

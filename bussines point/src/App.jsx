@@ -6,6 +6,7 @@ import FloatingWhatsApp from './components/layout/FloatingWhatsApp.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Products from './pages/Products.jsx'
+import DoorHardware from './pages/DoorHardware.jsx'
 import ModularKitchen from './pages/ModularKitchen.jsx'
 import Applications from './pages/Applications.jsx'
 import GalleryPage from './pages/GalleryPage.jsx'
@@ -16,6 +17,7 @@ const routes = {
   '/': Home,
   '/about': About,
   '/products': Products,
+  '/products/door-hardware': DoorHardware,
   '/modular-kitchen': ModularKitchen,
   '/applications': Applications,
   '/gallery': GalleryPage,

@@ -1,0 +1,449 @@
+/* =====================================================================
+   Door Hardware & Fittings
+   ===================================================================== */
+
+.door-hw,
+.door-dialog {
+  --walnut: #3a2417;
+  --walnut-soft: #6f5645;
+  --champagne: #c9a46a;
+  --champagne-line: rgba(184, 146, 90, 0.42);
+  --cream: #fffdf8;
+}
+
+.door-hw {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: linear-gradient(180deg, #f6efe3, #f1e7d7);
+}
+
+.door-hw .section-heading {
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.door-hw .section-heading__title {
+  color: var(--walnut);
+}
+
+.door-hw .eyebrow,
+.door-dialog .eyebrow {
+  color: #86622f;
+}
+
+.door-hw__divider {
+  max-width: 420px;
+  margin: clamp(3rem, 6vw, 4.5rem) auto 1.25rem;
+}
+
+.door-hw__subtitle {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  color: var(--walnut);
+}
+
+/* ---------- Annotated door ---------- */
+.door-showcase {
+  position: relative;
+  max-width: 1120px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--champagne-line);
+  border-radius: var(--radius);
+  background: #e0d2bd;
+  box-shadow:
+    0 0 0 8px var(--cream),
+    0 0 0 9px var(--champagne-line),
+    var(--shadow-lg);
+}
+
+.door-showcase__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Square centred on the door: marker positions stay true at every crop */
+.door-showcase__stage {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  aspect-ratio: 1;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.door-showcase__stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.door-showcase__line,
+.door-showcase__line-halo {
+  fill: none;
+  stroke: #f3d596;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.25s var(--ease);
+}
+
+.door-showcase__line-halo {
+  stroke: rgba(38, 22, 12, 0.72);
+  stroke-width: 4;
+}
+
+.door-showcase__head {
+  fill: #f3d596;
+  stroke: rgba(38, 22, 12, 0.8);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke;
+  transition: fill 0.25s var(--ease);
+}
+
+.door-showcase__arrow.is-active .door-showcase__line {
+  stroke: #fff;
+}
+
+.door-showcase__arrow.is-active .door-showcase__head {
+  fill: #fff;
+}
+
+.door-showcase__label {
+  position: absolute;
+  width: max-content;
+  max-width: 30%;
+  transform: translateY(-50%);
+}
+
+.door-showcase__label--left {
+  right: 79.5%;
+}
+
+.door-showcase__label--right {
+  left: 79.5%;
+}
+
+.door-showcase__label button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--champagne);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  box-shadow: 0 6px 16px -8px rgba(58, 36, 23, 0.5);
+  color: var(--walnut);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.door-showcase__label button:hover,
+.door-showcase__label button:focus-visible {
+  background: var(--walnut);
+  color: #f7e6c4;
+}
+
+@media (max-width: 760px) {
+  .door-showcase {
+    /* Bleed to the screen edges so the door is as large as possible */
+    margin-inline: calc(var(--gutter) * -1);
+    aspect-ratio: 1;
+    border-inline: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .door-showcase__label {
+    width: auto;
+    max-width: 19.5%;
+  }
+  .door-showcase__label button {
+    /* Extends the touch area without enlarging the label */
+    position: relative;
+    padding: 0.35rem 0.4rem;
+    font-size: clamp(0.66rem, 2.9vw, 0.88rem);
+  }
+  .door-showcase__label button::after {
+    content: '';
+    position: absolute;
+    inset: -8px -4px;
+  }
+}
+
+/* ---------- Catalogue grid ---------- */
+.door-hw__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+.door-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--champagne-line);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  box-shadow: 0 16px 34px -24px rgba(58, 36, 23, 0.55);
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.door-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--champagne);
+  box-shadow: 0 26px 44px -24px rgba(58, 36, 23, 0.6);
+}
+
+.door-card__media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+  background: #e9dfd0;
+}
+
+.door-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.door-card:hover .door-card__media img {
+  transform: scale(1.04);
+}
+
+.door-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.1rem 0.6rem 0.6rem;
+}
+
+.door-card__title {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.door-card__title button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--walnut);
+  text-align: left;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.door-card__title button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.door-card__title button:focus-visible {
+  outline: none;
+}
+
+.door-card:has(button:focus-visible) {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.door-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #86622f;
+}
+
+/* ---------- Specifications ---------- */
+.product-specs {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.product-specs > div {
+  padding-block: 0.55rem;
+  border-top: 1px solid rgba(184, 146, 90, 0.24);
+}
+
+.product-specs dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--walnut-soft);
+}
+
+.product-specs dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+  color: var(--walnut);
+}
+
+.product-specs__ask {
+  font-weight: 500;
+  color: var(--walnut-soft);
+}
+
+.finish-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  padding-top: 0.15rem;
+}
+
+.finish-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.finish-list__swatch {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(58, 36, 23, 0.25);
+}
+
+@media (max-width: 1180px) {
+  .door-hw__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Three columns: centre the single card left on the last row */
+@media (min-width: 801px) and (max-width: 1180px) {
+  .door-hw__grid > li:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 800px) {
+  .door-hw__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .door-hw__grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+}
+
+/* ---------- Detail view ---------- */
+.door-dialog {
+  width: min(980px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--champagne);
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: var(--shadow-lg);
+}
+
+.door-dialog[open] {
+  animation: hero-in 0.35s var(--ease-out);
+}
+
+.door-dialog::backdrop {
+  background: rgba(30, 18, 11, 0.72);
+}
+
+.door-dialog__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.door-dialog__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--champagne-line);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--walnut);
+  cursor: pointer;
+}
+
+.door-dialog__close:hover {
+  background: var(--walnut);
+  color: var(--cream);
+}
+
+.door-dialog__media {
+  background: #cfc6b8;
+}
+
+.door-dialog__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.door-dialog__body {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.door-dialog__title {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  color: var(--walnut);
+}
+
+.door-dialog .product-specs {
+  font-size: 0.98rem;
+}
+
+.door-dialog .product-specs dt {
+  font-size: 0.84rem;
+}
+
+.door-dialog__actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .door-dialog__panel {
+    grid-template-columns: 1fr;
+  }
+  .door-dialog__media img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

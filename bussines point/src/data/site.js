@@ -127,6 +127,8 @@ export const categories = [
       'Fittings for main doors, room doors and bathroom doors — chosen for daily reliability, security and a clean, finished look.',
     image: catDoor,
     imageAlt: 'Modern bathroom door with lever handle',
+    // Categories with a `page` get a "View Products" button to their own catalogue
+    page: '/products/door-hardware',
   },
   {
     id: 'window-hardware',
