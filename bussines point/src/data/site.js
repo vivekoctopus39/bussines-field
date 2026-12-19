@@ -4,7 +4,7 @@
  */
 
 import catFurniture from '../assets/images/cat-furniture.webp'
-import catDoor from '../assets/images/cat-door.webp'
+import catDoor from '../assets/images/cat-door.jpg'
 import catWindow from '../assets/images/cat-window.webp'
 import catKitchen from '../assets/images/cat-kitchen.webp'
 import catCeiling from '../assets/images/cat-ceiling.webp'
@@ -126,7 +126,7 @@ export const categories = [
     description:
       'Fittings for main doors, room doors and bathroom doors — chosen for daily reliability, security and a clean, finished look.',
     image: catDoor,
-    imageAlt: 'Modern bathroom door with lever handle',
+    imageAlt: 'Carved wooden main door in a marble entrance with wall lights and potted plants',
     // Categories with a `page` get a "View Products" button to their own catalogue
     page: '/products/door-hardware',
   },

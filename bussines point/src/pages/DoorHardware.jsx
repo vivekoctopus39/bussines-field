@@ -1,4 +1,4 @@
-import heroImg from '../assets/images/cat-door.webp'
+import heroImg from '../assets/images/cat-door.jpg'
 import usePageMeta from '../hooks/usePageMeta.js'
 import PageHero from '../components/sections/PageHero.jsx'
 import CTABand from '../components/sections/CTABand.jsx'
